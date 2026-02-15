@@ -1,0 +1,156 @@
+/* Cabecera principal */
+.cabecera-principal {
+    background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.cabecera-principal h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo-cabecera {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+/* Navegación de capítulos */
+.navegacion-capitulos,
+.navegacion-capitulos-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.btn-anterior,
+.btn-siguiente,
+.btn-indice,
+.btn-anterior-footer,
+.btn-siguiente-footer,
+.btn-indice-footer {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s, transform 0.2s;
+    min-width: 120px;
+    text-align: center;
+}
+
+.btn-anterior:hover,
+.btn-siguiente:hover,
+.btn-indice:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-indice {
+    background: rgba(255, 255, 255, 0.3);
+    font-weight: bold;
+}
+
+.disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Pie de página */
+.pie-pagina {
+    text-align: center;
+    padding: 2rem;
+    background: var(--color-interlocutor);
+    color: white;
+    margin-top: 2rem;
+}
+
+.pie-pagina p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.navegacion-capitulos-footer {
+    justify-content: center;
+}
+
+.navegacion-capitulos-footer a {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    margin: 0 0.5rem;
+    color: white;
+}
+
+/* Título principal del capítulo */
+.titulo-capitulo-principal {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--color-interlocutor);
+    margin-bottom: 2rem;
+    font-weight: bold;
+    border-bottom: 3px solid var(--color-destacado);
+    padding-bottom: 1rem;
+}
+
+/* Responsive para navegación */
+@media (max-width: 768px) {
+    .cabecera-principal {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .cabecera-principal h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitulo-cabecera {
+        font-size: 1rem;
+    }
+    
+    .navegacion-capitulos,
+    .navegacion-capitulos-footer {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-anterior,
+    .btn-siguiente,
+    .btn-indice {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .titulo-capitulo-principal {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cabecera-principal h1 {
+        font-size: 1.5rem;
+    }
+    
+    .subtitulo-cabecera {
+        font-size: 0.9rem;
+    }
+    
+    .btn-anterior,
+    .btn-siguiente,
+    .btn-indice {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Estilos adicionales para botones en footer */
+.navegacion-capitulos-footer .disabled {
+    color: #999;
+    background: transparent;
+}

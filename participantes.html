@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Participantes - El Camino de la Inteligencia</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Fuentes Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/estilos.css">
+    
+    <link rel="icon" href="img/logo.png">
+    
+    <style>
+        .participante-card {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .participante-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+        
+        .abreviatura-badge {
+            background-color: #2c3e50;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            min-width: 60px;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .nombre-participante {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        
+        .descripcion-participante {
+            color: #555;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .seccion-krishnamurti {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+        
+        .titulo-seccion {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .filtro-participantes {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .grupo-letra {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .participante-card {
+                margin-bottom: 1rem;
+            }
+            
+            .abreviatura-badge {
+                min-width: 50px;
+                padding: 0.3rem 0.6rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center mb-3 mb-md-0">
+                    <a href="index.html" class="text-white text-decoration-none">
+                        <i class="bi bi-arrow-left me-2"></i>Volver
+                    </a>
+                </div>
+                <div class="col-md-9 text-center">
+                    <h1 class="display-5 fw-bold">Índice de Participantes</h1>
+                    <p class="lead text-muted">Diálogos con J. Krishnamurti</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="container my-5">
+        
+        <!-- Sección Principal: J. Krishnamurti -->
+        <section class="seccion-krishnamurti mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center mb-3 mb-md-0">
+                    <div class="abreviatura-badge" style="background-color: white; color: #e74c3c; font-size: 1.8rem; padding: 1rem 1.5rem;">
+                        K
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <h2 class="display-6 fw-bold mb-3">Jiddu Krishnamurti</h2>
+                    <p class="mb-0" style="font-size: 1.1rem; line-height: 1.8;">
+                        Filósofo y maestro espiritual indio (1895-1986), conocido por sus enseñanzas sobre libertad psicológica, observación sin juicio y transformación de la conciencia. Rechazó dogmas y métodos, invitando a cada persona a ser "una luz para sí misma".
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <div class="filtro-participantes">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-funnel me-2"></i>Filtrar por inicial:</h5>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-sm btn-outline-primary me-2 mb-2 btn-filtro" data-grupo="todos">Todos</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="A">A</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="B">B</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="G">G</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="J">J</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="K">K</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="N">N</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="P">P</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="R">R</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="S">S</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="T">T</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="U">U</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="O">O</button>
+                    <button class="btn btn-sm btn-outline-secondary me-2 mb-2 btn-filtro" data-grupo="M">M</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de Participantes -->
+        <div class="row g-4">
+            
+            <!-- Radha Burnier (RB) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RB</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Radha Burnier</h4>
+                            <p class="descripcion-participante">
+                                Presidenta de la Sociedad Teosófica Adyar, educadora y escritora. Dedicó su vida a la enseñanza teosófica, la educación holística y el diálogo interreligioso. Fue una estrecha colaboradora de Krishnamurti en la difusión de sus enseñanzas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asit Chandmal (AC) -->
+            <div class="col-md-6 col-lg-4 grupo-A">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">AC</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Asit Chandmal</h4>
+                            <p class="descripcion-participante">
+                                Fotógrafo, cineasta y amigo cercano de Krishnamurti. Documentó visualmente la vida y enseñanzas de Krishnamurti durante décadas. Autor de libros sobre fotografía y espiritualidad, combinando arte y filosofía en su trabajo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swami Chidanand (SC) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SC</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Swami Chidanand</h4>
+                            <p class="descripcion-participante">
+                                Monje hindú y líder espiritual del Himalaya. Presidente de la Divine Life Society. Promovió el servicio humanitario, la conservación ambiental y el diálogo interreligioso. Representó la tradición védica en los diálogos con Krishnamurti.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rajesh Dalal (RD) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RD</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Rajesh Dalal</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador asociado con las escuelas Krishnamurti en India. Trabajó en la implementación de la visión educativa de Krishnamurti, enfocándose en la libertad interior y el desarrollo integral del estudiante más allá del mero conocimiento académico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P. Y. Deshpande (PYD) -->
+            <div class="col-md-6 col-lg-4 grupo-P">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">PYD</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">P. Y. Deshpande</h4>
+                            <p class="descripcion-participante">
+                                Escritor, traductor y filósofo indio. Autor de "La senda del sol poniente", exploró el encuentro entre Oriente y Occidente. Fue un intelectual profundo que dialogó con Krishnamurti sobre la naturaleza de la conciencia y la realidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shanta Gandhi (SG) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SG</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Shanta Gandhi</h4>
+                            <p class="descripcion-participante">
+                                Directora teatral, dramaturga y educadora india. Pionera en el teatro indio moderno y la educación artística. Integró las artes escénicas con la enseñanza, promoviendo el teatro como herramienta de transformación social y autoconocimiento.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alan Hooker (AH) -->
+            <div class="col-md-6 col-lg-4 grupo-A">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">AH</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Alan Hooker</h4>
+                            <p class="descripcion-participante">
+                                Educador británico asociado con las escuelas Krishnamurti. Trabajó en la Fundación Krishnamurti en Inglaterra, dedicándose a implementar la visión educativa del maestro. Fue conocido por su compromiso con la educación sin autoridad ni recompensa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ivan Illich (II) -->
+            <div class="col-md-6 col-lg-4 grupo-I">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">II</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Ivan Illich</h4>
+                            <p class="descripcion-participante">
+                                Filósofo, sacerdote católico y crítico social austriaco (1926-2002). Autor de "La sociedad desescolarizada" y "La convivencialidad". Cuestionó las instituciones modernas y promovió estructuras sociales descentralizadas y autónomas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pupul Jayakar (PJ) -->
+            <div class="col-md-6 col-lg-4 grupo-P">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">PJ</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Pupul Jayakar</h4>
+                            <p class="descripcion-participante">
+                                Escritora, activista cultural y amiga cercana de Krishnamurti. Biógrafa oficial del maestro. Promovió las artes textiles indias y fue asesora cultural de Indira Gandhi. Su libro "Krishnamurti: Una biografía" es una obra fundamental.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sudhir Kakkar (SK) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SK</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Sudhir Kakkar</h4>
+                            <p class="descripcion-participante">
+                                Psicoanalista y escritor indio. Pionero en aplicar el psicoanálisis al contexto cultural indio. Autor de "La seducción de la ilusión" y otros libros sobre psicología, misticismo y cultura. Dialogó con Krishnamurti sobre la mente y el inconsciente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brij Khare (BK) -->
+            <div class="col-md-6 col-lg-4 grupo-B">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">BK</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Brij Khare</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador vinculado a las instituciones Krishnamurti en India. Trabajó en el desarrollo de programas educativos basados en la filosofía del maestro. Fue conocido por su dedicación a la educación alternativa y el desarrollo humano integral.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rajni Kothari (RK) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RK</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Rajni Kothari</h4>
+                            <p class="descripcion-participante">
+                                Politólogo, activista social y fundador del Centro para el Estudio de Sociedades en Desarrollo. Crítico del sistema político indio y defensor de la democracia participativa. Autor de "Crisis del Estado indio" y otros trabajos influyentes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- R. Krishnaswamy (KS) -->
+            <div class="col-md-6 col-lg-4 grupo-K">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">KS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">R. Krishnaswamy</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador asociado con las escuelas Krishnamurti en el sur de India. Trabajó en la implementación de la visión educativa del maestro, enfocándose en la libertad psicológica y la observación sin juicio en el proceso de aprendizaje.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Krishnan Kutty (KK) -->
+            <div class="col-md-6 col-lg-4 grupo-K">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">KK</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Krishnan Kutty</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador cercano de Krishnamurti en las instituciones educativas del maestro en India. Dedicó su vida a implementar la visión educativa de Krishnamurti, promoviendo la libertad interior y la observación sin autoridad en el aula.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- T.N. Madan (TNM) -->
+            <div class="col-md-6 col-lg-4 grupo-T">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">TNM</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">T.N. Madan</h4>
+                            <p class="descripcion-participante">
+                                Antropólogo social indio, profesor emérito en la Universidad de Delhi. Especialista en estudios sobre familia, religión y secularismo en la India. Autor de numerosos libros sobre antropología y sociología del sur de Asia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- N. Vasudevan Nair (NVN) -->
+            <div class="col-md-6 col-lg-4 grupo-N">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">NVN</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">N. Vasudevan Nair</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador vinculado a las escuelas Krishnamurti en el sur de India. Trabajó en el desarrollo de programas educativos basados en la filosofía del maestro, promoviendo la libertad psicológica y la observación sin juicio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ashish Nandy (AN) -->
+            <div class="col-md-6 col-lg-4 grupo-A">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">AN</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Ashish Nandy</h4>
+                            <p class="descripcion-participante">
+                                Psicólogo social y politólogo indio. Director del Centro de Estudios del Desarrollo en Delhi. Conocido por sus críticas al colonialismo, la modernidad y el desarrollo. Autor de "La íntima enemiga" y otros trabajos sobre psicología política.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- G. Narayan (GN) -->
+            <div class="col-md-6 col-lg-4 grupo-G">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">GN</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">G. Narayan</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador asociado con las instituciones Krishnamurti en India. Trabajó en la implementación de la visión educativa del maestro, enfocándose en la libertad interior, la atención plena y la observación sin autoridad en el proceso educativo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achyut Patwardhan (AP) -->
+            <div class="col-md-6 col-lg-4 grupo-A">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">AP</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Achyut Patwardhan</h4>
+                            <p class="descripcion-participante">
+                                Filósofo, educador y uno de los primeros colaboradores de Krishnamurti en India. Junto con su esposa Sunanda, fue fundamental en establecer las escuelas Krishnamurti. Dedicó su vida a la educación alternativa y el diálogo filosófico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sunanda Patwardhan (SP) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SP</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Sunanda Patwardhan</h4>
+                            <p class="descripcion-participante">
+                                Educadora, escritora y colaboradora cercana de Krishnamurti. Junto con su esposo Achyut, estableció escuelas Krishnamurti en India. Autora de "Una visión de lo sagrado" y otros libros sobre educación y espiritualidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interlocutor (Q) -->
+            <div class="col-md-6 col-lg-4 grupo-I">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">Q</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Interlocutor</h4>
+                            <p class="descripcion-participante">
+                                Participante anónimo en los diálogos. Representa a aquellos que escuchan y preguntan sin identidad pública específica. Su presencia simboliza la universalidad del diálogo y la búsqueda espiritual más allá de nombres y reputaciones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uma Ramaswamy (U) -->
+            <div class="col-md-6 col-lg-4 grupo-U">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">U</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Uma Ramaswamy</h4>
+                            <p class="descripcion-participante">
+                                Educadora y psicóloga infantil asociada con las escuelas Krishnamurti. Autora de "Aprender sobre el aprendizaje", exploró la educación desde una perspectiva psicológica y filosófica. Dedicó su vida a la comprensión del desarrollo infantil.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ravi Ravindra (RR) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RR</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Ravi Ravindra</h4>
+                            <p class="descripcion-participante">
+                                Físico, filósofo y autor indo-canadiense. Profesor emérito en la Universidad Dalhousie. Autor de "Krishnamurti: Un estudio sobre la libertad y la meditación". Exploró la intersección entre ciencia, espiritualidad y las enseñanzas de Krishnamurti.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rev. Rimpoche (RMP) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RMP</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Rev. Rimpoche</h4>
+                            <p class="descripcion-participante">
+                                Maestro budista tibetano que dialogó con Krishnamurti sobre meditación, observación y la naturaleza de la mente. Representó la tradición budista en los encuentros, explorando puntos de convergencia y divergencia entre ambas visiones espirituales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sanjivi (SAN) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SAN</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Sanjivi</h4>
+                            <p class="descripcion-participante">
+                                Médico, educador y colaborador cercano de Krishnamurti. Fundador del Instituto Krishnamurti de Investigación Médica en Chennai. Integró la medicina con la filosofía del maestro, explorando la relación entre salud física y bienestar psicológico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Satyendra (SAT) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SAT</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Satyendra</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador asociado con las instituciones Krishnamurti en India. Trabajó en el desarrollo de programas educativos basados en la filosofía del maestro, promoviendo la libertad interior y la observación sin juicio en el aula.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jai Shankar (JS) -->
+            <div class="col-md-6 col-lg-4 grupo-J">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">JS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Jai Shankar</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador vinculado a las escuelas Krishnamurti en India. Trabajó en la implementación de la visión educativa del maestro, enfocándose en la libertad psicológica, la atención plena y la observación sin autoridad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- David Shainberg (DS) -->
+            <div class="col-md-6 col-lg-4 grupo-D">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">DS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">David Shainberg</h4>
+                            <p class="descripcion-participante">
+                                Psiquiatra y psicoanalista estadounidense. Dialogó extensamente con Krishnamurti sobre la naturaleza de la mente, el condicionamiento psicológico y la transformación de la conciencia. Sus conversaciones fueron publicadas en "Conversaciones con Krishnamurti".
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rupert Sheldrake (RS) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Rupert Sheldrake</h4>
+                            <p class="descripcion-participante">
+                                Biólogo y parapsicólogo británico, conocido por su teoría de la resonancia mórfica. Autor de "Una nueva ciencia de la vida". Exploró los límites de la ciencia convencional y dialogó con Krishnamurti sobre conciencia y percepción.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sarjit Siddhoo (SS) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">SS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Sarjit Siddhoo</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador asociado con las instituciones Krishnamurti en India. Trabajó en el desarrollo de programas educativos basados en la filosofía del maestro, promoviendo la libertad interior y la observación sin juicio en el proceso de aprendizaje.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sriram (Sriram) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">Sriram</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Sriram</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador vinculado a las escuelas Krishnamurti en el sur de India. Trabajó en la implementación de la visión educativa del maestro, enfocándose en la libertad psicológica, la atención plena y la observación sin autoridad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subramaniam (Subramaniam) -->
+            <div class="col-md-6 col-lg-4 grupo-S">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">Subramaniam</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Subramaniam</h4>
+                            <p class="descripcion-participante">
+                                Educador y colaborador asociado con las instituciones Krishnamurti en el sur de India. Dedicó su vida a implementar la visión educativa del maestro, promoviendo la libertad interior, la observación sin juicio y el desarrollo integral del estudiante.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. C. George Sudarshan (GS) -->
+            <div class="col-md-6 col-lg-4 grupo-G">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">GS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">E. C. George Sudarshan</h4>
+                            <p class="descripcion-participante">
+                                Físico teórico indio-estadounidense (1931-2018). Conocido por sus contribuciones a la física de partículas y óptica cuántica. Ganador del Premio Padma Bhushan. Dialogó con Krishnamurti sobre la relación entre ciencia, conciencia y realidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P. K. Sundaram (PKS) -->
+            <div class="col-md-6 col-lg-4 grupo-P">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">PKS</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">P. K. Sundaram</h4>
+                            <p class="descripcion-participante">
+                                Educador y administrador vinculado a las escuelas Krishnamurti en el sur de India. Trabajó en el desarrollo de programas educativos basados en la filosofía del maestro, promoviendo la libertad interior y la observación sin juicio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Romesh Thapar (RT) -->
+            <div class="col-md-6 col-lg-4 grupo-R">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">RT</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Romesh Thapar</h4>
+                            <p class="descripcion-participante">
+                                Periodista, editor y activista social indio. Fundador de la revista "Seminar". Defensor de la libertad de expresión y los derechos humanos. Fue un intelectual comprometido con el diálogo social y la transformación cultural.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nandishwara Thero (NT) -->
+            <div class="col-md-6 col-lg-4 grupo-N">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">NT</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Nandishwara Thero</h4>
+                            <p class="descripcion-participante">
+                                Monje budista que participó en los diálogos con Krishnamurti. Representó la tradición budista Theravada en las conversaciones, explorando temas como la atención plena, la naturaleza del sufrimiento y el camino hacia la iluminación.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jagannath Upadhyaya (JU) -->
+            <div class="col-md-6 col-lg-4 grupo-J">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">JU</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Jagannath Upadhyaya</h4>
+                            <p class="descripcion-participante">
+                                Filósofo y educador indio. Uno de los principales interlocutores en los diálogos con Krishnamurti. Profundo conocedor de la filosofía india y occidental, exploró temas como tiempo, pensamiento, observación y la naturaleza del yo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kapila Vatsyayan (KV) -->
+            <div class="col-md-6 col-lg-4 grupo-K">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">KV</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Kapila Vatsyayan</h4>
+                            <p class="descripcion-participante">
+                                Historiadora del arte, académica y activista cultural india (1928-2020). Experta en danza clásica india y arte tradicional. Fundadora del Indira Gandhi National Centre for the Arts. Promovió el diálogo entre tradición y modernidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- O. V. Vijayan (OVV) -->
+            <div class="col-md-6 col-lg-4 grupo-O">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">OVV</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">O. V. Vijayan</h4>
+                            <p class="descripcion-participante">
+                                Novelista, ensayista y caricaturista indio (1930-2005). Autor de "El asceta y la ramera". Su obra exploró temas filosóficos, políticos y espirituales. Fue conocido por su estilo único que combinaba realismo mágico con crítica social.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mary Zimbalist (MZ) -->
+            <div class="col-md-6 col-lg-4 grupo-M">
+                <div class="participante-card p-3">
+                    <div class="d-flex align-items-start">
+                        <div class="me-3">
+                            <div class="abreviatura-badge">MZ</div>
+                        </div>
+                        <div>
+                            <h4 class="nombre-participante">Mary Zimbalist</h4>
+                            <p class="descripcion-participante">
+                                Educadora y compañera cercana de Krishnamurti durante sus últimos años. Trabajó en las escuelas Krishnamurti en Europa. Autora de "En la presencia de Krishnamurti", un diario íntimo que documenta su relación con el maestro.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">El Camino de la Inteligencia - J. Krishnamurti</p>
+            <p class="mb-0" style="font-size: 0.9rem;">Diálogos sobre la naturaleza de la mente y la conciencia</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            
+            // Filtro de participantes por inicial
+            $('.btn-filtro').on('click', function() {
+                var grupo = $(this).data('grupo');
+                
+                // Remover clase activa de todos los botones
+                $('.btn-filtro').removeClass('btn-primary').addClass('btn-outline-secondary');
+                
+                // Agregar clase activa al botón clickeado
+                $(this).removeClass('btn-outline-secondary').addClass('btn-primary');
+                
+                if (grupo === 'todos') {
+                    // Mostrar todos
+                    $('.grupo-letra').show();
+                    // Mostrar todos los participantes (todos tienen clase grupo-X)
+                    $('.col-md-6').show();
+                } else {
+                    // Ocultar todos
+                    $('.col-md-6').hide();
+                    // Mostrar solo los del grupo seleccionado
+                    $('.grupo-' + grupo).show();
+                }
+            });
+            
+            // Efecto hover en cards
+            $('.participante-card').hover(
+                function() {
+                    $(this).addClass('shadow-lg');
+                },
+                function() {
+                    $(this).removeClass('shadow-lg');
+                }
+            );
+            
+            // Smooth scroll
+            $('a[href^="#"]').on('click', function(e) {
+                const target = $(this.getAttribute('href'));
+                if (target.length) {
+                    e.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 80
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

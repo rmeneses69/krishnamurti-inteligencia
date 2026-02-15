@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f9f9f9;
+}
+
+.contenido-capitulo {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.interlocutor {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.pregunta {
+    background: #f0f7ff;
+    border-left: 4px solid #3498db;
+}
+
+.respuesta {
+    background: #f8f9fa;
+    border-left: 4px solid #95a5a6;
+}
+
+.intercambio {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.seccion-dialogo {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #eee;
+}
+
+.fecha-dialogo {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.tema-destacado,
+.concepto-clave,
+.reflexion-clave {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 5px;
+}
+
+.reflexion-clave {
+    background: #d4edda;
+    border-left-color: #28a745;
+}
+
+.contexto-tecnologico {
+    background: #e7f3ff;
+    border-left: 4px solid #17a2b8;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.participacion-sheldrake {
+    background: #f8d7da;
+    border-left: 4px solid #dc3545;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.intercambio-final {
+    background: #e8f4f8;
+    border-left: 4px solid #1a73e8;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-weight: bold;
+}

@@ -1,0 +1,220 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variables CSS */
+:root {
+    --color-primario: #667eea;
+    --color-secundario: #764ba2;
+    --color-terciario: #1a73e8;
+    --color-texto: #333;
+    --color-texto-claro: #555;
+    --color-fondo: #f9f9f9;
+    --color-fondo-blanco: #ffffff;
+    --color-borde: #e0e0e0;
+    --color-interlocutor: #2c3e50;
+    --color-pregunta: #f8f9fa;
+    --color-respuesta-k: #e8f4f8;
+    --color-respuesta-otros: #f0f7ff;
+    --color-nota: #fff8e1;
+    --color-destacado: #667eea;
+}
+
+/* Estilos base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    padding: 0;
+    margin: 0;
+}
+
+/* Contenido principal */
+.contenido-capitulo {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--color-fondo-blanco);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Interlocutores */
+.interlocutor {
+    font-weight: bold;
+    color: var(--color-interlocutor);
+    display: inline-block;
+    min-width: 40px;
+}
+
+/* Preguntas y respuestas */
+.pregunta {
+    background-color: var(--color-pregunta);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-left: 1.5rem;
+    border-left: 3px solid #6c757d;
+}
+
+.respuesta-k {
+    background-color: var(--color-respuesta-k);
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 4px solid var(--color-terciario);
+    margin-right: 1.5rem;
+    font-weight: 500;
+}
+
+.respuesta-otros {
+    background-color: var(--color-respuesta-otros);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-left: 1.5rem;
+    border-left: 3px solid #495057;
+}
+
+.intercambio {
+    margin: 1.2rem 0;
+    line-height: 1.6;
+}
+
+/* Notas al pie */
+.nota-pie {
+    background-color: var(--color-nota);
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Secciones de diálogo */
+.dialogo-container {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.dialogo-container:last-child {
+    border-bottom: none;
+}
+
+/* Fechas y lugares */
+.fecha-lugar {
+    font-style: italic;
+    color: var(--color-texto-claro);
+    margin: 0.5rem 0 1.5rem;
+    font-size: 0.95rem;
+    text-align: center;
+    border-left: 3px solid var(--color-destacado);
+    padding-left: 10px;
+    background-color: var(--color-pregunta);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+/* Títulos de secciones */
+.seccion-titulo {
+    color: var(--color-interlocutor);
+    border-bottom: 2px solid var(--color-destacado);
+    padding-bottom: 0.5rem;
+    margin: 2rem 0 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Introducción de diálogo */
+.introduccion-dialogo {
+    background-color: var(--color-pregunta);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--color-destacado);
+}
+
+/* Enlaces */
+a {
+    color: var(--color-terciario);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-secundario);
+    text-decoration: underline;
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+th, td {
+    padding: 0.8rem;
+    text-align: left;
+    border: 1px solid var(--color-borde);
+}
+
+th {
+    background-color: var(--color-destacado);
+    color: white;
+}
+
+/* Citas */
+blockquote {
+    border-left: 4px solid var(--color-destacado);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background-color: var(--color-pregunta);
+    font-style: italic;
+}
+
+/* Listas */
+ul, ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* Código */
+code {
+    background-color: var(--color-pregunta);
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenido-capitulo {
+        padding: 1rem;
+    }
+    
+    .pregunta, .respuesta-k, .respuesta-otros {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+    }
+    
+    .intercambio {
+        margin: 0.8rem 0;
+    }
+    
+    .fecha-lugar {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
